@@ -1,7 +1,7 @@
 import csv
 import numpy as np
 
-np.random.seed(42)  # It is so that the data can be reproduced
+np.random.seed(64)  # It is so that the data can be reproduced
 
 def generate_data():
     data=[]
