@@ -4,6 +4,7 @@ import numpy as np
 np.random.seed(64)  # It is so that the data can be reproduced
 
 def generate_data():
+    """ This generates random data records that add up to a total of 100 records"""
     data=[]
 
     for value in range(100):
@@ -19,6 +20,7 @@ def generate_data():
     return data
 
 def save_data(data):
+    """ This saves the generated data to the csv file"""
     with open("data/crop_disease_risk_data.csv","w", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(["humidity", "temperature", "rainfall", "risk_level"])
