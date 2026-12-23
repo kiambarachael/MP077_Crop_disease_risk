@@ -7,13 +7,13 @@ The project is about creating a program that can detect the risk_level as "High"
 ## The structure
 This program as stated earlier is made up of files that worked collaboratively to the final product.
 ### The files involved:
-- item `main.py`- this file runs the main program which generates outputs too
-- item `generated_weather_data.py`- this file generates the csv file stored in data file
-- item `crop_disease_risk_data.csv`- this file holds the weather dataset
-- item `decision_stump.py`- this file learns the rule and uses that knowledge to make      predictions that are eventually used to test accuracy 
-- item the testing files are used to check whether the code is working according to plan
-- item `plotting.py`- this file contains the graph of accuracy against theshold
-- item the output files are generated from the `main.py` that links the relevant files
+- `main.py`- this file runs the main program which generates outputs too
+- `generated_weather_data.py`- this file generates the csv file stored in data file
+- `crop_disease_risk_data.csv`- this file holds the weather dataset
+- `decision_stump.py`- this file learns the rule and uses that knowledge to make      predictions that are eventually used to test accuracy 
+- the testing files are used to check whether the code is working according to plan
+- `plotting.py`- this file contains the graph of accuracy against theshold
+- the output files are generated from the `main.py` that links the relevant files
 
 ## The Technology Used
 This program was programmed in Visual Studio Code(VS Code) editor with the use of python extensions and installed programs like: python version 3.14,numpy and matplotlib.this program was then pushed to the current platform Github.
