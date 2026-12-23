@@ -1,0 +1,6 @@
+Best Decision Stump
+Feature: rainfall
+Threshold: 0.0
+Comparison: less
+Training Accuracy: 10.0%
+Testing Accuracy: 0.0%

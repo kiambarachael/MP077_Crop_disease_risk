@@ -1,15 +1,18 @@
 import numpy as np
+import os
 
 from src.processing_data import load_data, validate_data
-from src.decision_stump import find_best_stump, evaluate_stump
+from src.decision_stump import find_best_stump, evaluate_stump, get_threshold_accuracies
+from src.plotting import plot_accuracy_graph
 
 def main():
     """ This will run the production code"""
-    filename = "dat/crop_disease_data.csv"
+    filename = "data/crop_disease_risk_data.csv"
     data = load_data(filename)
 
     if not validate_data(data): # This validates the dataset to ensure that it is in the correct format.
         print("Invalid data format. Please check the dataset.")
+        return
     else:
         print("Data loaded and validated successfully.")
 
@@ -27,6 +30,9 @@ def main():
     testing_data = [data[i] for i in testing_indices] #obtains testing and training data based on the shuffled indices.
 
     feature, threshold, comparison, accuracy = find_best_stump(training_data)
+    thresholds, accuracies = get_threshold_accuracies(training_data, feature)
+
+    plot_accuracy_graph(thresholds, accuracies)
 
     test_accuracy = evaluate_stump(testing_data, feature, threshold, comparison)
 
@@ -36,6 +42,18 @@ def main():
     print("Comparison:", comparison)
     print("Training Accuracy:", accuracy, "%")
     print("Testing Accuracy:", test_accuracy, "%")
+
+    os.makedirs("the outputs", exist_ok=True)
+    
+    with open("the outputs/results.txt", "w") as file:
+        file.write("Best Decision Stump\n")
+        file.write(f"Feature: {feature}\n")
+        file.write(f"Threshold: {threshold}\n")
+        file.write(f"Comparison: {comparison}\n")
+        file.write(f"Training Accuracy: {accuracy}%\n")
+        file.write(f"Testing Accuracy: {test_accuracy}%\n")
+
+    print("Results saved successfully.")
 
 if __name__ == "__main__":
     main()
