@@ -47,8 +47,8 @@ def main():
     
     with open("the outputs/results.txt", "w") as file:
         file.write("Best Decision Stump\n")
-        file.write(f"Feature: {feature}\n")
-        file.write(f"Threshold: {threshold}\n")
+        file.write(f"Best Feature: {feature}\n")
+        file.write(f"BestThreshold: {threshold}\n")
         file.write(f"Comparison: {comparison}\n")
         file.write(f"Training Accuracy: {accuracy}%\n")
         file.write(f"Testing Accuracy: {test_accuracy}%\n")
